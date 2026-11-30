@@ -4,6 +4,7 @@ import { getAllInquiries } from "@/repositories/inquiry.repository";
 import { findAllProjects } from "@/repositories/project.repository";
 import { findAllPosts } from "@/repositories/post.repository";
 import { fetchGA4Data } from "@/lib/ga4";
+import { handleApiError } from "@/lib/api-response";
 
 export const runtime = "nodejs";
 
@@ -69,11 +70,7 @@ export async function POST(req: NextRequest) {
       user: currentUser,
     });
   } catch (error: any) {
-    console.error("Copilot API error:", error);
-    return NextResponse.json(
-      { error: "Copilot failed to generate response", details: error.message },
-      { status: 500 }
-    );
+    return handleApiError(error, "Copilot failed to generate response.");
   }
 }
 
@@ -378,6 +375,7 @@ Active database context:
         messages,
         stream: true,
       }),
+      signal: AbortSignal.timeout(15000),
     });
 
     if (!response.ok) {

@@ -118,6 +118,7 @@ export async function getGA4AccessToken(): Promise<string | null> {
         grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
         assertion: jwt,
       }),
+      signal: AbortSignal.timeout(5000),
     });
 
     if (!res.ok) {
@@ -160,7 +161,17 @@ export async function fetchGA4Data(
       : "30daysAgo";
 
   try {
-    // Fire all 10 reports concurrently
+    const runGa4 = (endpoint: string, body: any) =>
+      fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${propertyId}:${endpoint}`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(6000),
+      })
+        .then((r) => r.json())
+        .catch(() => ({}));
+
+    // Fire all 10 reports concurrently with 6s timeout protection
     const [
       realtimeRes,
       summaryRes,
@@ -174,133 +185,93 @@ export async function fetchGA4Data(
       countriesRes,
     ] = await Promise.all([
       // 1. Realtime Active Users
-      fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${propertyId}:runRealtimeReport`, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ metrics: [{ name: "activeUsers" }] }),
-      }).then((r) => r.json()).catch(() => ({})),
+      runGa4("runRealtimeReport", { metrics: [{ name: "activeUsers" }] }),
 
       // 2. Summary KPI Metrics
-      fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${propertyId}:runReport`, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          dateRanges: [{ startDate, endDate: "today" }],
-          metrics: [
-            { name: "activeUsers" },
-            { name: "sessions" },
-            { name: "screenPageViews" },
-            { name: "bounceRate" },
-            { name: "averageSessionDuration" },
-            { name: "engagementRate" },
-          ],
-        }),
-      }).then((r) => r.json()).catch(() => ({})),
+      runGa4("runReport", {
+        dateRanges: [{ startDate, endDate: "today" }],
+        metrics: [
+          { name: "activeUsers" },
+          { name: "sessions" },
+          { name: "screenPageViews" },
+          { name: "bounceRate" },
+          { name: "averageSessionDuration" },
+          { name: "engagementRate" },
+        ],
+      }),
 
       // 3. Acquisition Channels (Default Channel Group)
-      fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${propertyId}:runReport`, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          dateRanges: [{ startDate, endDate: "today" }],
-          dimensions: [{ name: "sessionDefaultChannelGroup" }],
-          metrics: [{ name: "sessions" }, { name: "activeUsers" }, { name: "engagementRate" }],
-          orderBys: [{ metric: { metricName: "sessions" }, desc: true }],
-        }),
-      }).then((r) => r.json()).catch(() => ({})),
+      runGa4("runReport", {
+        dateRanges: [{ startDate, endDate: "today" }],
+        dimensions: [{ name: "sessionDefaultChannelGroup" }],
+        metrics: [{ name: "sessions" }, { name: "activeUsers" }, { name: "engagementRate" }],
+        orderBys: [{ metric: { metricName: "sessions" }, desc: true }],
+      }),
 
       // 4. Source Details for Multi-Channel Mapping
-      fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${propertyId}:runReport`, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          dateRanges: [{ startDate, endDate: "today" }],
-          dimensions: [{ name: "sessionSource" }],
-          metrics: [{ name: "activeUsers" }, { name: "sessions" }],
-          orderBys: [{ metric: { metricName: "sessions" }, desc: true }],
-          limit: 30,
-        }),
-      }).then((r) => r.json()).catch(() => ({})),
+      runGa4("runReport", {
+        dateRanges: [{ startDate, endDate: "today" }],
+        dimensions: [{ name: "sessionSource" }],
+        metrics: [{ name: "activeUsers" }, { name: "sessions" }],
+        orderBys: [{ metric: { metricName: "sessions" }, desc: true }],
+        limit: 30,
+      }),
 
       // 5. Top Visited Pages
-      fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${propertyId}:runReport`, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          dateRanges: [{ startDate, endDate: "today" }],
-          dimensions: [{ name: "pagePath" }, { name: "pageTitle" }],
-          metrics: [
-            { name: "screenPageViews" },
-            { name: "activeUsers" },
-            { name: "engagementRate" },
-            { name: "userEngagementDuration" },
-          ],
-          orderBys: [{ metric: { metricName: "screenPageViews" }, desc: true }],
-          limit: 15,
-        }),
-      }).then((r) => r.json()).catch(() => ({})),
+      runGa4("runReport", {
+        dateRanges: [{ startDate, endDate: "today" }],
+        dimensions: [{ name: "pagePath" }, { name: "pageTitle" }],
+        metrics: [
+          { name: "screenPageViews" },
+          { name: "activeUsers" },
+          { name: "engagementRate" },
+          { name: "userEngagementDuration" },
+        ],
+        orderBys: [{ metric: { metricName: "screenPageViews" }, desc: true }],
+        limit: 15,
+      }),
 
       // 6. Daily Timeline Trend
-      fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${propertyId}:runReport`, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          dateRanges: [{ startDate, endDate: "today" }],
-          dimensions: [{ name: "date" }],
-          metrics: [{ name: "activeUsers" }, { name: "sessions" }, { name: "screenPageViews" }],
-          orderBys: [{ dimension: { dimensionName: "date" }, desc: false }],
-        }),
-      }).then((r) => r.json()).catch(() => ({})),
+      runGa4("runReport", {
+        dateRanges: [{ startDate, endDate: "today" }],
+        dimensions: [{ name: "date" }],
+        metrics: [{ name: "activeUsers" }, { name: "sessions" }, { name: "screenPageViews" }],
+        orderBys: [{ dimension: { dimensionName: "date" }, desc: false }],
+      }),
 
       // 7. Device Categories
-      fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${propertyId}:runReport`, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          dateRanges: [{ startDate, endDate: "today" }],
-          dimensions: [{ name: "deviceCategory" }],
-          metrics: [{ name: "sessions" }],
-        }),
-      }).then((r) => r.json()).catch(() => ({})),
+      runGa4("runReport", {
+        dateRanges: [{ startDate, endDate: "today" }],
+        dimensions: [{ name: "deviceCategory" }],
+        metrics: [{ name: "sessions" }],
+      }),
 
       // 8. Cities
-      fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${propertyId}:runReport`, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          dateRanges: [{ startDate, endDate: "today" }],
-          dimensions: [{ name: "city" }],
-          metrics: [{ name: "activeUsers" }, { name: "screenPageViews" }],
-          orderBys: [{ metric: { metricName: "screenPageViews" }, desc: true }],
-          limit: 10,
-        }),
-      }).then((r) => r.json()).catch(() => ({})),
+      runGa4("runReport", {
+        dateRanges: [{ startDate, endDate: "today" }],
+        dimensions: [{ name: "city" }],
+        metrics: [{ name: "activeUsers" }, { name: "screenPageViews" }],
+        orderBys: [{ metric: { metricName: "screenPageViews" }, desc: true }],
+        limit: 10,
+      }),
 
       // 9. Regions (Provinces)
-      fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${propertyId}:runReport`, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          dateRanges: [{ startDate, endDate: "today" }],
-          dimensions: [{ name: "region" }],
-          metrics: [{ name: "activeUsers" }, { name: "screenPageViews" }],
-          orderBys: [{ metric: { metricName: "screenPageViews" }, desc: true }],
-          limit: 10,
-        }),
-      }).then((r) => r.json()).catch(() => ({})),
+      runGa4("runReport", {
+        dateRanges: [{ startDate, endDate: "today" }],
+        dimensions: [{ name: "region" }],
+        metrics: [{ name: "activeUsers" }, { name: "screenPageViews" }],
+        orderBys: [{ metric: { metricName: "screenPageViews" }, desc: true }],
+        limit: 10,
+      }),
 
       // 10. Countries
-      fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${propertyId}:runReport`, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          dateRanges: [{ startDate, endDate: "today" }],
-          dimensions: [{ name: "country" }, { name: "countryId" }],
-          metrics: [{ name: "activeUsers" }, { name: "screenPageViews" }],
-          orderBys: [{ metric: { metricName: "screenPageViews" }, desc: true }],
-          limit: 10,
-        }),
-      }).then((r) => r.json()).catch(() => ({})),
+      runGa4("runReport", {
+        dateRanges: [{ startDate, endDate: "today" }],
+        dimensions: [{ name: "country" }, { name: "countryId" }],
+        metrics: [{ name: "activeUsers" }, { name: "screenPageViews" }],
+        orderBys: [{ metric: { metricName: "screenPageViews" }, desc: true }],
+        limit: 10,
+      }),
     ]);
 
     // Parse 1: Realtime

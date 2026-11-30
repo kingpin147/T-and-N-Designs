@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import { Firecrawl } from "firecrawl";
+import { handleApiError } from "@/lib/api-response";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -384,11 +385,7 @@ export async function POST(req: NextRequest) {
       leads: auditedLeads,
     });
   } catch (error: any) {
-    console.error("Lead Finder error:", error);
-    return NextResponse.json(
-      { error: "Failed to scrape and audit leads", details: error.message },
-      { status: 500 }
-    );
+    return handleApiError(error, "Failed to scrape and audit local business leads.");
   }
 }
 
