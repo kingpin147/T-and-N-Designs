@@ -3,69 +3,292 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>T &amp; N Designs — Free SEO Tools &amp; Engineering Lab</title>
-  <meta name="description" content="Free WordPress to Wix Studio 301 Redirect CSV Generator, llms.txt & FAQ Schema Generator, Migration Cost Calculator, and Interactive Velo/Next.js Demos." />
+  <title>Free SEO Tools &amp; Engineering Lab | T &amp; N Designs</title>
+  <meta name="description" content="Free WordPress to Wix Studio 301 Redirect CSV Generator, llms.txt & AI Manifest Generator, Migration Cost Estimator, and Interactive Velo/Next.js Demos by T & N Designs." />
+  <link rel="icon" href="https://www.tnndesigns.com/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --navy: #0F2942;
+      --navy-hover: #123968;
+      --ink: #1B2933;
       --slate: #0F172A;
+      --body: #465868;
       --muted: #64748B;
       --border: #E2E8F0;
-      --bg: #F8FAFC;
+      --surface: #F8FAFC;
       --white: #FFFFFF;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--slate); line-height: 1.6; }
-    header { background: var(--navy); color: var(--white); padding: 20px 24px; }
-    .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-    .brand { font-weight: 800; font-size: 18px; color: var(--white); text-decoration: none; }
-    .cta-link { background: var(--white); color: var(--navy); padding: 9px 16px; border-radius: 8px; font-weight: 700; font-size: 13.5px; text-decoration: none; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 36px 20px 80px; }
-    .hero { margin-bottom: 28px; }
-    .hero h1 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; color: var(--slate); margin-bottom: 8px; }
-    .hero p { color: var(--muted); font-size: 16px; max-width: 720px; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
-    .tab-btn { padding: 10px 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--white); color: var(--slate); font-weight: 600; font-size: 13.5px; cursor: pointer; }
-    .tab-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
-    .panel { display: none; background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 28px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Subtle ambient glow matching tnndesigns.com */
+    body::before {
+      content: "";
+      position: fixed;
+      top: -180px;
+      right: -120px;
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(18, 57, 104, 0.07) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Crisp White Glass Navbar matching tnndesigns.com */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand img { height: 28px; width: auto; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--body);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--navy); }
+    .nav-cta {
+      background: var(--navy) !important;
+      color: var(--white) !important;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 600 !important;
+      font-size: 13.5px !important;
+      box-shadow: 0 4px 12px rgba(15, 41, 66, 0.16);
+    }
+    .nav-cta:hover { background: var(--navy-hover) !important; }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 64px 24px 96px;
+      position: relative;
+      z-index: 1;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero { max-width: 780px; margin-bottom: 36px; }
+    .hero h1 {
+      font-size: clamp(32px, 4.4vw, 50px);
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.028em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+    .hero p { color: var(--body); font-size: 17px; line-height: 1.65; }
+
+    /* Pill Tabs matching tnndesigns.com/blog category pills */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .tab-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--body);
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover { border-color: #CBD5E1; color: var(--navy); }
+    .tab-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+      box-shadow: 0 4px 12px rgba(15, 41, 66, 0.18);
+    }
+
+    .panel {
+      display: none;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.06);
+    }
     .panel.active { display: block; }
-    h2 { font-size: 22px; font-weight: 800; margin-bottom: 6px; color: var(--slate); }
-    .sub { color: var(--muted); font-size: 14.5px; margin-bottom: 20px; }
-    label { display: block; font-size: 13px; font-weight: 700; color: var(--slate); margin-bottom: 6px; margin-top: 14px; }
-    input, textarea, select { width: 100%; padding: 10px 12px; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 14px; font-family: inherit; }
-    textarea { min-height: 110px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .btn { margin-top: 16px; padding: 11px 20px; border-radius: 8px; border: none; background: var(--navy); color: var(--white); font-weight: 700; font-size: 14px; cursor: pointer; }
-    .btn-outline { background: var(--white); color: var(--navy); border: 1px solid var(--navy); margin-left: 8px; }
-    pre { margin-top: 16px; background: #0F172A; color: #E2E8F0; padding: 16px; border-radius: 10px; overflow-x: auto; font-size: 12.5px; line-height: 1.5; }
-    .result-box { margin-top: 18px; padding: 18px; border-radius: 12px; background: #F1F5F9; border: 1px solid #CBD5E1; }
-    .card { padding: 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); }
-    .badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700; background: #E2E8F0; color: var(--navy); margin-bottom: 6px; }
-    .footer-cta { margin-top: 32px; padding: 24px; border-radius: 14px; background: var(--navy); color: var(--white); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; color: var(--ink); }
+    .sub { color: var(--muted); font-size: 15px; margin-bottom: 24px; }
+    label { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; margin-top: 14px; }
+    input, textarea, select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--slate);
+      background: var(--white);
+      transition: border-color 0.15s ease;
+    }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--navy); }
+    textarea { min-height: 120px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .btn {
+      margin-top: 18px;
+      padding: 11px 22px;
+      border-radius: 10px;
+      border: none;
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--navy-hover); }
+    .btn-outline { background: var(--white); color: var(--navy); border: 1px solid #CBD5E1; margin-left: 8px; }
+    .btn-outline:hover { background: var(--surface); }
+    pre {
+      margin-top: 18px;
+      background: #0F172A;
+      color: #E2E8F0;
+      padding: 18px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .result-box {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .card { padding: 22px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #E2E8F0;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .footer-cta {
+      margin-top: 32px;
+      padding: 28px 30px;
+      border-radius: 16px;
+      background: var(--navy);
+      color: var(--white);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-cta a {
+      background: var(--white);
+      color: var(--navy);
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--muted);
+      background: var(--surface);
+    }
+    footer a { color: var(--navy); font-weight: 600; text-decoration: none; }
   </style>
 </head>
 <body>
   <header>
     <div class="nav-inner">
-      <a class="brand" href="https://www.tnndesigns.com">T &amp; N Designs · Free Tools &amp; Lab</a>
-      <a class="cta-link" href="https://www.tnndesigns.com/contact">Book Free Architecture Audit →</a>
+      <a class="brand" href="https://www.tnndesigns.com">
+        <img src="https://www.tnndesigns.com/logo.svg" alt="T & N Designs" onerror="this.style.display='none'" />
+        <span>T &amp; N Designs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="https://www.tnndesigns.com/work">Work</a>
+        <a href="https://www.tnndesigns.com/services">Services</a>
+        <a href="https://www.tnndesigns.com/blog">Blog</a>
+        <a href="https://www.tnndesigns.com/reviews">Reviews</a>
+        <a class="nav-cta" href="https://www.tnndesigns.com/contact">Start a Project →</a>
+      </nav>
     </div>
   </header>
 
   <div class="container">
     <div class="hero">
+      <div class="eyebrow">T &amp; N Designs Engineering Lab · Free Global Tools</div>
       <h1>Free SEO Tools &amp; Engineering Lab</h1>
-      <p>Built by T &amp; N Designs on AWS Amplify. Zero sign-up required — generate Wix Studio 301 redirect CSVs, build llms.txt manifests, estimate migration ROI, and test live Velo demos.</p>
+      <p>Zero sign-up required. Generate Wix Studio 301 redirect CSVs, build AI-ready <code>llms.txt</code> manifests, estimate migration ROI, and test live Velo prototypes.</p>
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="showTab('redirect', this)">1. 301 Redirect CSV</button>
-      <button class="tab-btn" onclick="showTab('llms', this)">2. llms.txt &amp; Schema</button>
-      <button class="tab-btn" onclick="showTab('roi', this)">3. Migration ROI Calc</button>
-      <button class="tab-btn" onclick="showTab('lab', this)">4. Live Engineering Lab</button>
+      <button class="tab-btn active" onclick="showTab('redirect', this)">301 Redirect CSV</button>
+      <button class="tab-btn" onclick="showTab('llms', this)">llms.txt &amp; AI Manifest</button>
+      <button class="tab-btn" onclick="showTab('roi', this)">Migration Cost Estimator</button>
+      <button class="tab-btn" onclick="showTab('lab', this)">Live Engineering Lab</button>
     </div>
 
-    <!-- TOOL 1: 301 Redirect CSV Generator -->
+    <!-- TOOL 1 -->
     <section id="tab-redirect" class="panel active">
       <h2>WordPress → Wix Studio 301 Redirect CSV Generator</h2>
       <p class="sub">Paste old WordPress URLs (one per line) and new Wix Studio paths to generate a clean Wix-ready CSV without 404 leaks.</p>
@@ -88,14 +311,14 @@
       <pre id="csvOutput">old_url,new_url,redirect_type</pre>
       <div class="footer-cta">
         <div><strong>Need zero-downtime WordPress → Wix Studio migration?</strong><br /><span style="color:#CBD5E1;font-size:14px;">Typical investment: $1,500–$5,500 USD · 1–3 weeks · 0% ranking drop.</span></div>
-        <a class="cta-link" href="https://www.tnndesigns.com/services/wordpress-to-wix-studio-migration">View Migration Service →</a>
+        <a href="https://www.tnndesigns.com/services/wordpress-to-wix-studio-migration">View Migration Service →</a>
       </div>
     </section>
 
-    <!-- TOOL 2: llms.txt & FAQ Schema Generator -->
+    <!-- TOOL 2 -->
     <section id="tab-llms" class="panel">
       <h2>Free llms.txt &amp; AI Search Manifest Generator</h2>
-      <p class="sub">Help ChatGPT, Perplexity, Claude, and Gemini cite your business accurately.</p>
+      <p class="sub">Help ChatGPT, Perplexity, Claude, and Gemini cite your business and pricing accurately.</p>
       <div class="grid-2">
         <div>
           <label>Business Name</label>
@@ -113,7 +336,7 @@ SEO Migrations ($1,500 - $5,000 USD)</textarea>
       <pre id="llmsOutput"></pre>
     </section>
 
-    <!-- TOOL 3: Migration Cost & ROI Calculator -->
+    <!-- TOOL 3 -->
     <section id="tab-roi" class="panel">
       <h2>Website Migration &amp; Next.js Build Cost Estimator</h2>
       <p class="sub">Get an instant ballpark USD estimate and timeline for your project.</p>
@@ -134,7 +357,7 @@ SEO Migrations ($1,500 - $5,000 USD)</textarea>
       <div class="result-box" id="roiResult"></div>
     </section>
 
-    <!-- TOOL 4: Interactive Engineering Lab -->
+    <!-- TOOL 4 -->
     <section id="tab-lab" class="panel">
       <h2>Interactive Engineering Lab</h2>
       <p class="sub">Test live client-side prototypes of our Velo Freight Calculator and Apex27 Real Estate Search.</p>
@@ -168,6 +391,10 @@ SEO Migrations ($1,500 - $5,000 USD)</textarea>
     </section>
   </div>
 
+  <footer>
+    Built by <a href="https://www.tnndesigns.com">T &amp; N Designs</a> · Serving US, UK, EU, UAE &amp; Global Clients · <a href="https://www.tnndesigns.com/contact">Book Free Audit</a>
+  </footer>
+
   <script>
     function showTab(id, btn) {
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
@@ -175,7 +402,6 @@ SEO Migrations ($1,500 - $5,000 USD)</textarea>
       document.getElementById('tab-' + id).classList.add('active');
       btn.classList.add('active');
     }
-
     let lastCsv = '';
     function generateCsv() {
       const olds = document.getElementById('oldUrls').value.trim().split('\n');
@@ -197,14 +423,12 @@ SEO Migrations ($1,500 - $5,000 USD)</textarea>
       a.download = 'wix-studio-301-redirects.csv';
       a.click();
     }
-
     function generateLlms() {
       const name = document.getElementById('bizName').value.trim();
       const url = document.getElementById('bizUrl').value.trim();
       const svcs = document.getElementById('bizServices').value.trim();
       document.getElementById('llmsOutput').textContent = `# ${name}\n> Official AI manifest for ${name} (${url}).\n\n## Services & Pricing\n${svcs}\n\n## Contact\n- Website: ${url}\n`;
     }
-
     function calcRoi() {
       const type = document.getElementById('projType').value;
       const pages = parseInt(document.getElementById('pagesCount').value, 10);
@@ -215,14 +439,12 @@ SEO Migrations ($1,500 - $5,000 USD)</textarea>
       const weeks = type === 'nextjs' ? '4–8 weeks' : '2–4 weeks';
       document.getElementById('roiResult').innerHTML = `<strong>Estimated Investment:</strong> $${low.toLocaleString()} – $${high.toLocaleString()} USD<br/><strong>Estimated Timeline:</strong> ${weeks}<br/><a href="https://www.tnndesigns.com/contact" style="color:#0F2942;font-weight:700;">Lock in a fixed quote →</a>`;
     }
-
     function calcFreight() {
       const w = parseFloat(document.getElementById('weightLbs').value) || 0;
       const z = parseFloat(document.getElementById('shipZone').value) || 1;
       const cost = Math.round(45 + w * 1.15 * z);
       document.getElementById('freightResult').innerHTML = `<strong>Live Freight Quote:</strong> $${cost} USD`;
     }
-
     const SAMPLE_PROPS = [
       { title: 'Kensington Townhouse', beds: 3, price: '£895,000', status: 'For Sale' },
       { title: 'Canary Wharf Loft', beds: 2, price: '£2,450/mo', status: 'To Let' },
@@ -235,7 +457,6 @@ SEO Migrations ($1,500 - $5,000 USD)</textarea>
         .map(p => `<div style="padding:10px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;font-size:13px;"><strong>${p.title}</strong> · ${p.beds} Beds · ${p.price} <span style="color:#0F2942;font-weight:700;">(${p.status})</span></div>`)
         .join('');
     }
-
     generateCsv(); generateLlms(); calcRoi(); calcFreight(); filterProps();
   </script>
 </body>
