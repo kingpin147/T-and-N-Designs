@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Globe, Layout, ArrowRightLeft, Target, Palette, ShoppingBag, Check } from "lucide-react";
 import Card3DTilt from "@/components/Card3DTilt";
 import ThreeHeroCanvas from "@/components/ThreeHeroCanvas";
+import { GLOBAL_SERVICES } from "@/data/services";
 
 export const metadata = {
   title: "Services & Capabilities",
@@ -195,6 +196,40 @@ export default function ServicesPage() {
               </div>
             );
           })}
+        </div>
+
+        {/* Dedicated Global Service Guides (Internal Link Hub) */}
+        <div style={{ marginTop: "64px", marginBottom: "48px" }}>
+          <h2 style={{ fontSize: "24px", fontWeight: 800, color: "#0F172A", marginBottom: "8px" }}>
+            Explore Detailed Service Scopes &amp; USD Pricing
+          </h2>
+          <p style={{ color: "#64748B", fontSize: "15px", marginBottom: "24px" }}>
+            Review architecture steps, timelines, and verified case studies for each specialized practice.
+          </p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "16px" }}>
+            {GLOBAL_SERVICES.map((svc) => (
+              <Link
+                key={svc.slug}
+                href={`/services/${svc.slug}`}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  padding: "18px 20px",
+                  borderRadius: "12px",
+                  background: "#FFFFFF",
+                  border: "1px solid #E2E8F0",
+                  textDecoration: "none",
+                  color: "#0F2942",
+                  fontWeight: 700,
+                  fontSize: "14.5px",
+                }}
+              >
+                <span>{svc.title}</span>
+                <ArrowRight size={16} />
+              </Link>
+            ))}
+          </div>
         </div>
 
         {/* Bottom CTA */}
