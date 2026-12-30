@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T &amp; N Designs — Free SEO Tools &amp; Engineering Lab</title>
+  <meta name="description" content="Free WordPress to Wix Studio 301 Redirect CSV Generator, llms.txt & FAQ Schema Generator, Migration Cost Calculator, and Interactive Velo/Next.js Demos." />
+  <style>
+    :root {
+      --navy: #0F2942;
+      --slate: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --bg: #F8FAFC;
+      --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--slate); line-height: 1.6; }
+    header { background: var(--navy); color: var(--white); padding: 20px 24px; }
+    .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { font-weight: 800; font-size: 18px; color: var(--white); text-decoration: none; }
+    .cta-link { background: var(--white); color: var(--navy); padding: 9px 16px; border-radius: 8px; font-weight: 700; font-size: 13.5px; text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 36px 20px 80px; }
+    .hero { margin-bottom: 28px; }
+    .hero h1 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; color: var(--slate); margin-bottom: 8px; }
+    .hero p { color: var(--muted); font-size: 16px; max-width: 720px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .tab-btn { padding: 10px 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--white); color: var(--slate); font-weight: 600; font-size: 13.5px; cursor: pointer; }
+    .tab-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+    .panel { display: none; background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 28px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); }
+    .panel.active { display: block; }
+    h2 { font-size: 22px; font-weight: 800; margin-bottom: 6px; color: var(--slate); }
+    .sub { color: var(--muted); font-size: 14.5px; margin-bottom: 20px; }
+    label { display: block; font-size: 13px; font-weight: 700; color: var(--slate); margin-bottom: 6px; margin-top: 14px; }
+    input, textarea, select { width: 100%; padding: 10px 12px; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 14px; font-family: inherit; }
+    textarea { min-height: 110px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .btn { margin-top: 16px; padding: 11px 20px; border-radius: 8px; border: none; background: var(--navy); color: var(--white); font-weight: 700; font-size: 14px; cursor: pointer; }
+    .btn-outline { background: var(--white); color: var(--navy); border: 1px solid var(--navy); margin-left: 8px; }
+    pre { margin-top: 16px; background: #0F172A; color: #E2E8F0; padding: 16px; border-radius: 10px; overflow-x: auto; font-size: 12.5px; line-height: 1.5; }
+    .result-box { margin-top: 18px; padding: 18px; border-radius: 12px; background: #F1F5F9; border: 1px solid #CBD5E1; }
+    .card { padding: 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700; background: #E2E8F0; color: var(--navy); margin-bottom: 6px; }
+    .footer-cta { margin-top: 32px; padding: 24px; border-radius: 14px; background: var(--navy); color: var(--white); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="https://www.tnndesigns.com">T &amp; N Designs · Free Tools &amp; Lab</a>
+      <a class="cta-link" href="https://www.tnndesigns.com/contact">Book Free Architecture Audit →</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="hero">
+      <h1>Free SEO Tools &amp; Engineering Lab</h1>
+      <p>Built by T &amp; N Designs on AWS Amplify. Zero sign-up required — generate Wix Studio 301 redirect CSVs, build llms.txt manifests, estimate migration ROI, and test live Velo demos.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('redirect', this)">1. 301 Redirect CSV</button>
+      <button class="tab-btn" onclick="showTab('llms', this)">2. llms.txt &amp; Schema</button>
+      <button class="tab-btn" onclick="showTab('roi', this)">3. Migration ROI Calc</button>
+      <button class="tab-btn" onclick="showTab('lab', this)">4. Live Engineering Lab</button>
+    </div>
+
+    <!-- TOOL 1: 301 Redirect CSV Generator -->
+    <section id="tab-redirect" class="panel active">
+      <h2>WordPress → Wix Studio 301 Redirect CSV Generator</h2>
+      <p class="sub">Paste old WordPress URLs (one per line) and new Wix Studio paths to generate a clean Wix-ready CSV without 404 leaks.</p>
+      <div class="grid-2">
+        <div>
+          <label>Old URLs (one per line)</label>
+          <textarea id="oldUrls">/2024/05/old-blog-post/
+/product-category/services/
+/about-us/</textarea>
+        </div>
+        <div>
+          <label>New Wix Studio Paths (matching lines)</label>
+          <textarea id="newUrls">/blog/old-blog-post
+/services
+/about</textarea>
+        </div>
+      </div>
+      <button class="btn" onclick="generateCsv()">Generate Redirect CSV</button>
+      <button class="btn btn-outline" onclick="downloadCsv()">Download .CSV</button>
+      <pre id="csvOutput">old_url,new_url,redirect_type</pre>
+      <div class="footer-cta">
+        <div><strong>Need zero-downtime WordPress → Wix Studio migration?</strong><br /><span style="color:#CBD5E1;font-size:14px;">Typical investment: $1,500–$5,500 USD · 1–3 weeks · 0% ranking drop.</span></div>
+        <a class="cta-link" href="https://www.tnndesigns.com/services/wordpress-to-wix-studio-migration">View Migration Service →</a>
+      </div>
+    </section>
+
+    <!-- TOOL 2: llms.txt & FAQ Schema Generator -->
+    <section id="tab-llms" class="panel">
+      <h2>Free llms.txt &amp; AI Search Manifest Generator</h2>
+      <p class="sub">Help ChatGPT, Perplexity, Claude, and Gemini cite your business accurately.</p>
+      <div class="grid-2">
+        <div>
+          <label>Business Name</label>
+          <input id="bizName" value="Acme Digital Studio" />
+        </div>
+        <div>
+          <label>Website URL</label>
+          <input id="bizUrl" value="https://www.example.com" />
+        </div>
+      </div>
+      <label>Core Services &amp; Pricing Summary</label>
+      <textarea id="bizServices">Custom Web Design ($2,000 - $8,000 USD)
+SEO Migrations ($1,500 - $5,000 USD)</textarea>
+      <button class="btn" onclick="generateLlms()">Generate llms.txt</button>
+      <pre id="llmsOutput"></pre>
+    </section>
+
+    <!-- TOOL 3: Migration Cost & ROI Calculator -->
+    <section id="tab-roi" class="panel">
+      <h2>Website Migration &amp; Next.js Build Cost Estimator</h2>
+      <p class="sub">Get an instant ballpark USD estimate and timeline for your project.</p>
+      <div class="grid-2">
+        <div>
+          <label>Project Type</label>
+          <select id="projType" onchange="calcRoi()">
+            <option value="migration">WordPress / Classic Wix → Wix Studio</option>
+            <option value="velo">Custom Wix Studio + Velo API Portal</option>
+            <option value="nextjs">Next.js + PostgreSQL SaaS / Portal</option>
+          </select>
+        </div>
+        <div>
+          <label>Number of Pages / Templates (<span id="pagesLabel">10</span>)</label>
+          <input type="range" id="pagesCount" min="5" max="50" value="10" oninput="calcRoi()" />
+        </div>
+      </div>
+      <div class="result-box" id="roiResult"></div>
+    </section>
+
+    <!-- TOOL 4: Interactive Engineering Lab -->
+    <section id="tab-lab" class="panel">
+      <h2>Interactive Engineering Lab</h2>
+      <p class="sub">Test live client-side prototypes of our Velo Freight Calculator and Apex27 Real Estate Search.</p>
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge">DEMO 1 · WIX VELO E-COMMERCE</span>
+          <h3>Custom Freight Shipping Calculator</h3>
+          <label>Item Weight (lbs)</label>
+          <input type="number" id="weightLbs" value="85" oninput="calcFreight()" />
+          <label>US Shipping Zone</label>
+          <select id="shipZone" onchange="calcFreight()">
+            <option value="1.0">Zone 1 (East Coast)</option>
+            <option value="1.35">Zone 2 (Midwest)</option>
+            <option value="1.75">Zone 3 (West Coast)</option>
+          </select>
+          <div class="result-box" id="freightResult"></div>
+        </div>
+
+        <div class="card">
+          <span class="badge">DEMO 2 · APEX27 REAL ESTATE SYNC</span>
+          <h3>Live Property Filter Demo</h3>
+          <label>Min Bedrooms</label>
+          <select id="minBeds" onchange="filterProps()">
+            <option value="1">1+ Beds</option>
+            <option value="2">2+ Beds</option>
+            <option value="3">3+ Beds</option>
+          </select>
+          <div id="propList" style="margin-top:12px;display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    let lastCsv = '';
+    function generateCsv() {
+      const olds = document.getElementById('oldUrls').value.trim().split('\n');
+      const news = document.getElementById('newUrls').value.trim().split('\n');
+      const rows = ['old_url,new_url,redirect_type'];
+      for (let i = 0; i < Math.max(olds.length, news.length); i++) {
+        const o = (olds[i] || '').trim();
+        const n = (news[i] || '/').trim();
+        if (o) rows.push(`${o},${n},301`);
+      }
+      lastCsv = rows.join('\n');
+      document.getElementById('csvOutput').textContent = lastCsv;
+    }
+    function downloadCsv() {
+      if (!lastCsv) generateCsv();
+      const blob = new Blob([lastCsv], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'wix-studio-301-redirects.csv';
+      a.click();
+    }
+
+    function generateLlms() {
+      const name = document.getElementById('bizName').value.trim();
+      const url = document.getElementById('bizUrl').value.trim();
+      const svcs = document.getElementById('bizServices').value.trim();
+      document.getElementById('llmsOutput').textContent = `# ${name}\n> Official AI manifest for ${name} (${url}).\n\n## Services & Pricing\n${svcs}\n\n## Contact\n- Website: ${url}\n`;
+    }
+
+    function calcRoi() {
+      const type = document.getElementById('projType').value;
+      const pages = parseInt(document.getElementById('pagesCount').value, 10);
+      document.getElementById('pagesLabel').textContent = pages;
+      const base = type === 'migration' ? 1500 : type === 'velo' ? 2200 : 3800;
+      const low = base + pages * 90;
+      const high = Math.round(low * 1.45);
+      const weeks = type === 'nextjs' ? '4–8 weeks' : '2–4 weeks';
+      document.getElementById('roiResult').innerHTML = `<strong>Estimated Investment:</strong> $${low.toLocaleString()} – $${high.toLocaleString()} USD<br/><strong>Estimated Timeline:</strong> ${weeks}<br/><a href="https://www.tnndesigns.com/contact" style="color:#0F2942;font-weight:700;">Lock in a fixed quote →</a>`;
+    }
+
+    function calcFreight() {
+      const w = parseFloat(document.getElementById('weightLbs').value) || 0;
+      const z = parseFloat(document.getElementById('shipZone').value) || 1;
+      const cost = Math.round(45 + w * 1.15 * z);
+      document.getElementById('freightResult').innerHTML = `<strong>Live Freight Quote:</strong> $${cost} USD`;
+    }
+
+    const SAMPLE_PROPS = [
+      { title: 'Kensington Townhouse', beds: 3, price: '£895,000', status: 'For Sale' },
+      { title: 'Canary Wharf Loft', beds: 2, price: '£2,450/mo', status: 'To Let' },
+      { title: 'Chelsea Studio', beds: 1, price: '£425,000', status: 'For Sale' },
+    ];
+    function filterProps() {
+      const min = parseInt(document.getElementById('minBeds').value, 10);
+      const list = document.getElementById('propList');
+      list.innerHTML = SAMPLE_PROPS.filter(p => p.beds >= min)
+        .map(p => `<div style="padding:10px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;font-size:13px;"><strong>${p.title}</strong> · ${p.beds} Beds · ${p.price} <span style="color:#0F2942;font-weight:700;">(${p.status})</span></div>`)
+        .join('');
+    }
+
+    generateCsv(); generateLlms(); calcRoi(); calcFreight(); filterProps();
+  </script>
+</body>
+</html>

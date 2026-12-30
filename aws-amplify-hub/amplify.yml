@@ -1,0 +1,14 @@
+version: 1
+applications:
+  - appRoot: aws-amplify-hub
+    frontend:
+      phases:
+        build:
+          commands:
+            - echo "Static AWS Amplify Hub ready — zero build overhead"
+      artifacts:
+        baseDirectory: public
+        files:
+          - '**/*'
+      cache:
+        paths: []
