@@ -6,13 +6,38 @@ import ThreeHeroCanvas from "@/components/ThreeHeroCanvas";
 import Card3DTilt from "@/components/Card3DTilt";
 
 export const metadata = {
-  title: "Contact Us | T & N Designs",
+  title: "Contact Us",
   description: "Get in touch with T & N Designs for custom Wix Studio platforms, Next.js web applications, WordPress migrations, and digital growth.",
+};
+
+const localBusinessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "T & N Designs",
+  url: "https://www.tnndesigns.com/contact",
+  email: "contact@tnndesigns.com",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Defence Rd, Phase Block M, DHA Rahbar Phase 2",
+    addressLocality: "Lahore",
+    addressRegion: "Punjab",
+    postalCode: "54000",
+    addressCountry: "PK",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: "31.3912",
+    longitude: "74.2465",
+  },
 };
 
 export default function ContactPage() {
   return (
     <div style={{ position: "relative", minHeight: "100vh", paddingTop: "130px", paddingBottom: "100px", background: "#ffffff", color: "#1b2933", overflow: "hidden" }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+      />
       <ThreeHeroCanvas />
 
       <div className="container" style={{ maxWidth: "1240px", position: "relative", zIndex: 1 }}>

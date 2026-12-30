@@ -1,19 +1,20 @@
 export const dynamic = "force-dynamic";
 
 export async function GET() {
+  const today = new Date().toISOString().split("T")[0];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" generatedBy="WIX">
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
     <loc>https://www.tnndesigns.com/blog-posts-sitemap.xml</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>${today}</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://www.tnndesigns.com/blog-categories-sitemap.xml</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>${today}</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://www.tnndesigns.com/pages-sitemap.xml</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>${today}</lastmod>
   </sitemap>
 </sitemapindex>`;
 

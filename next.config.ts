@@ -45,6 +45,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/post/:slug",
+        destination: "/blog/:slug",
+        permanent: true,
+      },
+      {
         source: "/projects",
         destination: "/work",
         permanent: true,

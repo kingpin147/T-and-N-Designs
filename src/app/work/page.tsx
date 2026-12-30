@@ -8,7 +8,7 @@ import { fetchProjects } from "@/lib/db";
 export const revalidate = 3600;
 
 export const metadata = {
-  title: "Client Work & Case Studies | T & N Designs",
+  title: "Client Work & Case Studies",
   description: "Explore our portfolio of 85+ client builds spanning bespoke Wix Studio platforms, Next.js web applications, e-commerce storefronts, and WordPress migrations.",
 };
 

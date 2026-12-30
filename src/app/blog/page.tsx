@@ -15,7 +15,7 @@ import { Post } from "@/types";
 export const revalidate = 3600;
 
 export const metadata = {
-  title: "Agency Insights & Tech Trends | T & N Designs Blog",
+  title: "Agency Insights & Tech Trends",
   description: "Explore the latest insights on AI engineering, Next.js web development, conversion rate optimization, and cloud architecture.",
 };
 

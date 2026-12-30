@@ -5,7 +5,7 @@ import Card3DTilt from "@/components/Card3DTilt";
 import ThreeHeroCanvas from "@/components/ThreeHeroCanvas";
 
 export const metadata = {
-  title: "Services & Capabilities | T & N Designs",
+  title: "Services & Capabilities",
   description: "Bespoke digital design, engineering, and growth services: Custom Wix Studio, Next.js web applications, WordPress migrations, Meta Ads, and brand identity.",
 };
 

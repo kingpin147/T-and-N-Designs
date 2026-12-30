@@ -25,11 +25,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = await fetchPostBySlug(resolvedParams.slug);
 
   if (!post) {
-    return { title: "Article Not Found | T & N Designs Blog" };
+    return { title: "Article Not Found" };
   }
 
   return {
-    title: `${post.title} | T & N Designs Blog`,
+    title: `${post.title}`,
     description: post.excerpt || post.content.slice(0, 160),
     openGraph: {
       title: post.title,

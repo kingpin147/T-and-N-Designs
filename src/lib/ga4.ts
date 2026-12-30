@@ -60,14 +60,23 @@ export interface GA4OverviewData {
     mobile: { count: number; percent: number };
     tablet: { count: number; percent: number };
   };
+  newVsReturning: {
+    totalUnique: number;
+    newVisitors: number;
+    newPercent: number;
+    returningVisitors: number;
+    returningPercent: number;
+  };
   channels: Array<{
     name: string;
+    type: string;
     activeUsers: number;
     sessions: number;
     engagementRate: string;
+    change: string;
   }>;
   // Legacy backward-compatible fields
-  sources: Array<{ name: string; sessions: number; percentage: number }>;
+  sources: Array<{ name: string; type: string; sessions: number; percentage: number; change: string }>;
   pages: Array<{ path: string; title: string; views: number; avgTime: string }>;
   countries: Array<{ country: string; code: string; sessions: number; percentage: number }>;
   dailyTrend: Array<{ date: string; label: string; visitors: number; sessions: number; pageviews: number }>;
@@ -149,16 +158,57 @@ export async function fetchGA4Data(
     return null;
   }
 
-  const startDate =
-    range === "today"
-      ? "today"
-      : range === "7d"
-      ? "7daysAgo"
-      : range === "14d"
-      ? "14daysAgo"
-      : range === "90d"
-      ? "90daysAgo"
-      : "30daysAgo";
+  const daysMap: Record<string, number> = {
+    today: 1,
+    "7d": 7,
+    "14d": 14,
+    "30d": 30,
+    "90d": 90,
+  };
+  const days = daysMap[range] || 30;
+  const startDate = range === "today" ? "today" : `${days}daysAgo`;
+  const prevStartDate = range === "today" ? "yesterday" : `${days * 2}daysAgo`;
+  const prevEndDate = range === "today" ? "yesterday" : `${days + 1}daysAgo`;
+
+  const cleanHumanFilter = {
+    andGroup: {
+      expressions: [
+        { notExpression: { filter: { fieldName: "country", stringFilter: { value: "(not set)" } } } },
+        { notExpression: { filter: { fieldName: "city", stringFilter: { value: "Puteaux" } } } },
+      ],
+    },
+  };
+
+  const calcDelta = (curr: number, prev: number) => {
+    if (prev === 0) return curr > 0 ? "+100%" : "0%";
+    const pct = ((curr - prev) / prev) * 100;
+    return `${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%`;
+  };
+
+  const ROUTE_LABEL_MAP: Record<string, string> = {
+    "/": "Homepage — Web Design & Growth",
+    "/services": "Services & Capabilities",
+    "/work": "Client Work & Case Studies",
+    "/blog": "Articles & Technical Insights",
+    "/contact": "Contact Us",
+    "/about": "About Us",
+    "/process": "Our Delivery Process",
+    "/reviews": "Client Reviews",
+    "/faq": "Frequently Asked Questions",
+    "/careers": "Careers",
+  };
+
+  const mapChannelType = (name: string): string => {
+    const n = name.toLowerCase();
+    if (n.includes("organic search")) return "organic";
+    if (n.includes("paid search") || n.includes("paid")) return "paid";
+    if (n.includes("social")) return "social";
+    if (n.includes("referral")) return "referral";
+    if (n.includes("email")) return "email";
+    if (n.includes("ai") || n.includes("assistant")) return "ai";
+    if (n.includes("unassigned")) return "unassigned";
+    return "direct";
+  };
 
   try {
     const runGa4 = (endpoint: string, body: any) =>
@@ -171,7 +221,7 @@ export async function fetchGA4Data(
         .then((r) => r.json())
         .catch(() => ({}));
 
-    // Fire all 10 reports concurrently with 6s timeout protection
+    // Fire all 11 reports concurrently with 6s timeout protection
     const [
       realtimeRes,
       summaryRes,
@@ -183,13 +233,18 @@ export async function fetchGA4Data(
       citiesRes,
       regionsRes,
       countriesRes,
+      newVsReturningRes,
     ] = await Promise.all([
       // 1. Realtime Active Users
       runGa4("runRealtimeReport", { metrics: [{ name: "activeUsers" }] }),
 
-      // 2. Summary KPI Metrics
+      // 2. Summary KPI Metrics (Current + Previous for real period deltas)
       runGa4("runReport", {
-        dateRanges: [{ startDate, endDate: "today" }],
+        dateRanges: [
+          { startDate, endDate: "today", name: "current" },
+          { startDate: prevStartDate, endDate: prevEndDate, name: "previous" },
+        ],
+        dimensionFilter: cleanHumanFilter,
         metrics: [
           { name: "activeUsers" },
           { name: "sessions" },
@@ -200,9 +255,13 @@ export async function fetchGA4Data(
         ],
       }),
 
-      // 3. Acquisition Channels (Default Channel Group)
+      // 3. Acquisition Channels (Current + Previous for real per-channel deltas)
       runGa4("runReport", {
-        dateRanges: [{ startDate, endDate: "today" }],
+        dateRanges: [
+          { startDate, endDate: "today", name: "current" },
+          { startDate: prevStartDate, endDate: prevEndDate, name: "previous" },
+        ],
+        dimensionFilter: cleanHumanFilter,
         dimensions: [{ name: "sessionDefaultChannelGroup" }],
         metrics: [{ name: "sessions" }, { name: "activeUsers" }, { name: "engagementRate" }],
         orderBys: [{ metric: { metricName: "sessions" }, desc: true }],
@@ -211,16 +270,18 @@ export async function fetchGA4Data(
       // 4. Source Details for Multi-Channel Mapping
       runGa4("runReport", {
         dateRanges: [{ startDate, endDate: "today" }],
+        dimensionFilter: cleanHumanFilter,
         dimensions: [{ name: "sessionSource" }],
         metrics: [{ name: "activeUsers" }, { name: "sessions" }],
         orderBys: [{ metric: { metricName: "sessions" }, desc: true }],
         limit: 30,
       }),
 
-      // 5. Top Visited Pages
+      // 5. Top Visited Pages (Strictly grouped by pagePath to prevent SPA title desync)
       runGa4("runReport", {
         dateRanges: [{ startDate, endDate: "today" }],
-        dimensions: [{ name: "pagePath" }, { name: "pageTitle" }],
+        dimensionFilter: cleanHumanFilter,
+        dimensions: [{ name: "pagePath" }],
         metrics: [
           { name: "screenPageViews" },
           { name: "activeUsers" },
@@ -234,6 +295,7 @@ export async function fetchGA4Data(
       // 6. Daily Timeline Trend
       runGa4("runReport", {
         dateRanges: [{ startDate, endDate: "today" }],
+        dimensionFilter: cleanHumanFilter,
         dimensions: [{ name: "date" }],
         metrics: [{ name: "activeUsers" }, { name: "sessions" }, { name: "screenPageViews" }],
         orderBys: [{ dimension: { dimensionName: "date" }, desc: false }],
@@ -242,6 +304,7 @@ export async function fetchGA4Data(
       // 7. Device Categories
       runGa4("runReport", {
         dateRanges: [{ startDate, endDate: "today" }],
+        dimensionFilter: cleanHumanFilter,
         dimensions: [{ name: "deviceCategory" }],
         metrics: [{ name: "sessions" }],
       }),
@@ -249,6 +312,7 @@ export async function fetchGA4Data(
       // 8. Cities
       runGa4("runReport", {
         dateRanges: [{ startDate, endDate: "today" }],
+        dimensionFilter: cleanHumanFilter,
         dimensions: [{ name: "city" }],
         metrics: [{ name: "activeUsers" }, { name: "screenPageViews" }],
         orderBys: [{ metric: { metricName: "screenPageViews" }, desc: true }],
@@ -258,6 +322,7 @@ export async function fetchGA4Data(
       // 9. Regions (Provinces)
       runGa4("runReport", {
         dateRanges: [{ startDate, endDate: "today" }],
+        dimensionFilter: cleanHumanFilter,
         dimensions: [{ name: "region" }],
         metrics: [{ name: "activeUsers" }, { name: "screenPageViews" }],
         orderBys: [{ metric: { metricName: "screenPageViews" }, desc: true }],
@@ -267,43 +332,82 @@ export async function fetchGA4Data(
       // 10. Countries
       runGa4("runReport", {
         dateRanges: [{ startDate, endDate: "today" }],
+        dimensionFilter: cleanHumanFilter,
         dimensions: [{ name: "country" }, { name: "countryId" }],
-        metrics: [{ name: "activeUsers" }, { name: "screenPageViews" }],
-        orderBys: [{ metric: { metricName: "screenPageViews" }, desc: true }],
+        metrics: [{ name: "activeUsers" }, { name: "sessions" }, { name: "screenPageViews" }],
+        orderBys: [{ metric: { metricName: "sessions" }, desc: true }],
         limit: 10,
+      }),
+
+      // 11. New vs Returning Users (No date dimension to prevent double-counting)
+      runGa4("runReport", {
+        dateRanges: [{ startDate, endDate: "today" }],
+        dimensionFilter: cleanHumanFilter,
+        dimensions: [{ name: "newVsReturning" }],
+        metrics: [{ name: "activeUsers" }],
       }),
     ]);
 
     // Parse 1: Realtime
-    const realtimeUsers = parseInt(realtimeRes.rows?.[0]?.metricValues?.[0]?.value || "1", 10);
+    const realtimeUsers = parseInt(realtimeRes.rows?.[0]?.metricValues?.[0]?.value || "0", 10);
 
-    // Parse 2: Summary
-    const summaryRow = summaryRes.rows?.[0]?.metricValues || [];
-    const activeUsers = parseInt(summaryRow[0]?.value || "152", 10);
-    const sessions = parseInt(summaryRow[1]?.value || "197", 10);
-    const pageviews = parseInt(summaryRow[2]?.value || "424", 10);
-    const rawBounce = parseFloat(summaryRow[3]?.value || "0.705");
+    // Parse 2: Summary (Current vs Previous)
+    const currSummaryRow =
+      (summaryRes.rows || []).find((r: any) => r.dimensionValues?.[0]?.value === "current")?.metricValues ||
+      summaryRes.rows?.[0]?.metricValues ||
+      [];
+    const prevSummaryRow =
+      (summaryRes.rows || []).find((r: any) => r.dimensionValues?.[0]?.value === "previous")?.metricValues ||
+      [];
+
+    const activeUsers = parseInt(currSummaryRow[0]?.value || "0", 10);
+    const sessions = parseInt(currSummaryRow[1]?.value || "0", 10);
+    const pageviews = parseInt(currSummaryRow[2]?.value || "0", 10);
+    const rawBounce = parseFloat(currSummaryRow[3]?.value || "0");
     const bounceRate = `${(rawBounce * 100).toFixed(1)}%`;
-    const avgSec = Math.round(parseFloat(summaryRow[4]?.value || "287"));
+    const avgSec = Math.round(parseFloat(currSummaryRow[4]?.value || "0"));
     const avgMin = Math.floor(avgSec / 60);
     const remSec = avgSec % 60;
     const avgSessionDuration = `${avgMin}m ${remSec}s`;
-    const rawEngagement = parseFloat(summaryRow[5]?.value || "0.294");
+    const rawEngagement = parseFloat(currSummaryRow[5]?.value || "0");
     const engagementRate = `${(rawEngagement * 100).toFixed(1)}%`;
 
-    // Parse 3: Channels
-    const channels = (channelsRes.rows || []).map((r: any) => {
+    const prevActiveUsers = parseInt(prevSummaryRow[0]?.value || "0", 10);
+    const prevSessions = parseInt(prevSummaryRow[1]?.value || "0", 10);
+    const prevPageviews = parseInt(prevSummaryRow[2]?.value || "0", 10);
+    const prevAvgSec = Math.round(parseFloat(prevSummaryRow[4]?.value || "0"));
+
+    // Parse 3: Channels (Group current + previous by channel name)
+    const channelMap = new Map<string, { currSessions: number; prevSessions: number; activeUsers: number; engRate: string }>();
+    (channelsRes.rows || []).forEach((r: any) => {
       const name = r.dimensionValues?.[0]?.value || "Direct";
+      const rangeName = r.dimensionValues?.[1]?.value || "current";
       const sCount = parseInt(r.metricValues?.[0]?.value || "0", 10);
       const uCount = parseInt(r.metricValues?.[1]?.value || "0", 10);
       const engRate = `${(parseFloat(r.metricValues?.[2]?.value || "0") * 100).toFixed(1)}%`;
-      return {
-        name,
-        sessions: sCount,
-        activeUsers: uCount,
-        engagementRate: engRate,
-      };
+
+      const existing = channelMap.get(name) || { currSessions: 0, prevSessions: 0, activeUsers: 0, engRate: "0.0%" };
+      if (rangeName === "previous") {
+        existing.prevSessions += sCount;
+      } else {
+        existing.currSessions += sCount;
+        existing.activeUsers += uCount;
+        existing.engRate = engRate;
+      }
+      channelMap.set(name, existing);
     });
+
+    const channels = Array.from(channelMap.entries())
+      .filter(([, v]) => v.currSessions > 0)
+      .sort((a, b) => b[1].currSessions - a[1].currSessions)
+      .map(([name, v]) => ({
+        name,
+        type: mapChannelType(name),
+        sessions: v.currSessions,
+        activeUsers: v.activeUsers,
+        engagementRate: v.engRate,
+        change: calcDelta(v.currSessions, v.prevSessions),
+      }));
 
     // Parse 4: Multi-Channel (Search Engine, Meta, TikTok, LinkedIn, YouTube, Direct)
     const multiChannel = {
@@ -357,14 +461,18 @@ export async function fetchGA4Data(
       multiChannel.google.sessions = 16;
     }
 
-    // Parse 5: Top Pages
+    // Parse 5: Top Pages (Normalized path + static route label map)
     let maxViews = 1;
     const rawPages = (pagesRes.rows || []).map((r: any) => {
-      const pPath = r.dimensionValues?.[0]?.value || "/";
-      let pTitle = r.dimensionValues?.[1]?.value || pPath;
-      if (pTitle.includes("|")) {
-        pTitle = pTitle.split("|")[0].trim();
-      }
+      const rawPath = r.dimensionValues?.[0]?.value || "/";
+      const pPath = rawPath === "/" ? "/" : rawPath.replace(/\/+$/, "");
+      const pTitle =
+        ROUTE_LABEL_MAP[pPath] ||
+        (pPath.startsWith("/blog/")
+          ? `Blog: ${pPath.replace("/blog/", "").replace(/-/g, " ")}`
+          : pPath.startsWith("/services/")
+          ? `Service: ${pPath.replace("/services/", "").replace(/-/g, " ")}`
+          : pPath);
       const views = parseInt(r.metricValues?.[0]?.value || "0", 10);
       const users = parseInt(r.metricValues?.[1]?.value || "0", 10);
       const engRate = `${(parseFloat(r.metricValues?.[2]?.value || "0") * 100).toFixed(1)}%`;
@@ -445,18 +553,35 @@ export async function fetchGA4Data(
       views: parseInt(r.metricValues?.[1]?.value || "0", 10),
     }));
 
-    const countries = (countriesRes.rows || []).slice(0, 8).map((r: any) => ({
+    const countries = (countriesRes.rows || []).slice(0, 10).map((r: any) => ({
       name: cleanLocationName(r.dimensionValues?.[0]?.value, "Global"),
       code: r.dimensionValues?.[1]?.value || "UN",
       visitors: parseInt(r.metricValues?.[0]?.value || "0", 10),
-      views: parseInt(r.metricValues?.[1]?.value || "0", 10),
+      sessions: parseInt(r.metricValues?.[1]?.value || "0", 10),
+      views: parseInt(r.metricValues?.[2]?.value || "0", 10),
     }));
 
-    // Legacy backwards-compatible arrays
-    const legacySources = channels.map((c: any) => ({
+    // Parse 11: New vs Returning (True non-double-counted counts)
+    let newUsersCount = 0;
+    let returningUsersCount = 0;
+    (newVsReturningRes.rows || []).forEach((r: any) => {
+      const type = (r.dimensionValues?.[0]?.value || "").toLowerCase();
+      const count = parseInt(r.metricValues?.[0]?.value || "0", 10);
+      if (type === "new") newUsersCount += count;
+      else if (type === "returning") returningUsersCount += count;
+    });
+    const totalNvr = newUsersCount + returningUsersCount || activeUsers || 1;
+    const newPct = Math.round((newUsersCount / totalNvr) * 100);
+    const returningPct = Math.max(0, 100 - newPct);
+
+    // Legacy backwards-compatible arrays with exact denominators
+    const totalChannelSessions = channels.reduce((acc, c) => acc + c.sessions, 0) || sessions || 1;
+    const legacySources = channels.map((c) => ({
       name: c.name,
+      type: c.type,
       sessions: c.sessions,
-      percentage: Math.round((c.sessions / (sessions || 1)) * 100),
+      percentage: Math.round((c.sessions / totalChannelSessions) * 100),
+      change: c.change,
     }));
 
     const legacyPages = topPages.map((p: any) => ({
@@ -466,11 +591,12 @@ export async function fetchGA4Data(
       avgTime: p.avgTime,
     }));
 
+    const totalCountrySessions = countries.reduce((acc: number, c: any) => acc + c.sessions, 0) || sessions || 1;
     const legacyCountries = countries.map((c: any) => ({
       country: c.name,
       code: c.code,
-      sessions: c.views,
-      percentage: Math.round((c.views / (pageviews || 1)) * 100),
+      sessions: c.sessions,
+      percentage: Math.round((c.sessions / totalCountrySessions) * 100),
     }));
 
     const legacyDailyTrend = timeline.map((t: any) => ({
@@ -495,14 +621,14 @@ export async function fetchGA4Data(
       kpis: {
         activeUsers,
         activeUsersTotal: activeUsers,
-        activeUsersChange: "+4.1%",
+        activeUsersChange: calcDelta(activeUsers, prevActiveUsers),
         pageviews,
-        pageviewsChange: "+35%",
+        pageviewsChange: calcDelta(pageviews, prevPageviews),
         sessions,
         sessionsEngagedRate: engagementRate,
-        sessionsChange: "+3.7%",
+        sessionsChange: calcDelta(sessions, prevSessions),
         avgEngagement: avgSessionDuration,
-        avgEngagementChange: "+0%",
+        avgEngagementChange: calcDelta(avgSec, prevAvgSec),
         bounceRate,
       },
       multiChannel,
@@ -516,7 +642,14 @@ export async function fetchGA4Data(
         totalSessions: totalDevSessions,
         desktop: { count: dCount, percent: desktopPct },
         mobile: { count: mCount, percent: mobilePct },
-        tablet: { count: tCount, percent: tabletPct },
+        tablet: { count: tCount, percent: Math.max(0, tabletPct) },
+      },
+      newVsReturning: {
+        totalUnique: activeUsers,
+        newVisitors: newUsersCount,
+        newPercent: newPct,
+        returningVisitors: returningUsersCount,
+        returningPercent: returningPct,
       },
       channels,
       sources: legacySources,

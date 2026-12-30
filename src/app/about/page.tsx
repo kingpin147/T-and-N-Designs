@@ -1,11 +1,11 @@
-﻿import React from "react";
+import React from "react";
 import Link from "next/link";
 import { ArrowRight, Code, ShieldCheck, Zap, Globe, Sparkles } from "lucide-react";
 import ThreeHeroCanvas from "@/components/ThreeHeroCanvas";
 import Card3DTilt from "@/components/Card3DTilt";
 
 export const metadata = {
-  title: "About Us | T & N Designs Agency",
+  title: "About Us",
   description: "Learn about T & N Designs, a premier website design and development agency crafting custom Wix Studio architectures and Next.js applications.",
 };
 

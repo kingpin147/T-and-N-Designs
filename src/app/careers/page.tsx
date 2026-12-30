@@ -1,11 +1,11 @@
-﻿import React from "react";
+import React from "react";
 import Link from "next/link";
 import { ArrowRight, Briefcase, MapPin, Clock, CheckCircle } from "lucide-react";
 import ThreeHeroCanvas from "@/components/ThreeHeroCanvas";
 import Card3DTilt from "@/components/Card3DTilt";
 
 export const metadata = {
-  title: "Careers & Open Positions | T & N Designs",
+  title: "Careers & Open Positions",
   description: "Join the T & N Designs team. We are hiring passionate Wix Studio developers, Next.js engineers, and digital marketing strategists.",
 };
 

@@ -97,25 +97,13 @@ const jsonLd = {
       description:
         "T & N Designs is a digital design, engineering, and performance marketing studio specializing in bespoke Wix Studio platforms, full-stack Velo JavaScript, Next.js applications, and WordPress migrations.",
       email: "contact@tnndesigns.com",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Defence Rd, Phase Block M, DHA Rahbar Phase 2",
-        addressLocality: "Lahore",
-        addressRegion: "Punjab",
-        postalCode: "54000",
-        addressCountry: "PK",
-      },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: "31.3912",
-        longitude: "74.2465",
-      },
       areaServed: [
         { "@type": "Country", name: "United States" },
         { "@type": "Country", name: "United Kingdom" },
         { "@type": "Country", name: "Canada" },
         { "@type": "Country", name: "Australia" },
-        { "@type": "Country", name: "Pakistan" },
+        { "@type": "Country", name: "United Arab Emirates" },
+        { "@type": "AdministrativeArea", name: "Europe" },
         { "@type": "AdministrativeArea", name: "Worldwide" },
       ],
       priceRange: "$$",

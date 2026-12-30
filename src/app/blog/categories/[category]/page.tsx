@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
     .join(" ");
 
   return {
-    title: `${humanTitle} | T & N Designs Blog`,
+    title: `${humanTitle} Articles`,
     description: `Browse articles and in-depth technical analysis for ${humanTitle} by T & N Designs.`,
   };
 }

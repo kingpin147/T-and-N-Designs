@@ -1,11 +1,11 @@
-﻿import React from "react";
+import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Testimonials from "@/components/Testimonials";
 import ThreeHeroCanvas from "@/components/ThreeHeroCanvas";
 
 export const metadata = {
-  title: "Client Reviews & Verified Feedback | T & N Designs",
+  title: "Client Reviews & Verified Feedback",
   description: "Read genuine 5.0-star reviews submitted to our official Google Maps Business Profile by founders, directors, and business owners.",
 };
 

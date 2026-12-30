@@ -28,8 +28,37 @@ export function getOrCreateSessionId(): string {
   }
 }
 
+const BOT_UA_REGEX =
+  /HeadlessChrome|Playwright|Puppeteer|bot|crawl|spider|lighthouse|ahrefs|semrush|bytespider|gptbot|claudebot|bingpreview/i;
+
+export function isBotOrInternal(): boolean {
+  if (typeof window === "undefined") return true;
+  try {
+    if (localStorage.getItem("tnn_internal") === "true") return true;
+    if (window.location.hostname === "localhost" || window.location.hostname.endsWith(".vercel.app")) {
+      return true;
+    }
+    if (navigator.webdriver || BOT_UA_REGEX.test(navigator.userAgent || "")) {
+      return true;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return false;
+}
+
+function mapBudgetToValue(budget: string): number {
+  const b = (budget || "").toLowerCase();
+  if (b.includes("10,000") || b.includes("10k")) return 10000;
+  if (b.includes("5,000") || b.includes("5k")) return 5000;
+  if (b.includes("3,000") || b.includes("3k")) return 3000;
+  if (b.includes("1,500")) return 1500;
+  return 1000;
+}
+
 export function trackEvent(eventName: string, properties?: Record<string, any>) {
   if (typeof window === "undefined") return;
+  if (isBotOrInternal()) return;
 
   const distinctId = getOrCreateDistinctId();
   const sessionId = getOrCreateSessionId();
@@ -79,6 +108,11 @@ export function trackEvent(eventName: string, properties?: Record<string, any>) 
       (window as any).gtag("event", eventName, properties);
 
       if (eventName === "lead_submitted") {
+        (window as any).gtag("event", "generate_lead", {
+          service_category: properties?.service || "General",
+          value: mapBudgetToValue(properties?.budget || ""),
+          currency: "USD",
+        });
         (window as any).gtag("event", "conversion", {
           send_to: "AW-10987292991",
           ...properties,
@@ -89,3 +123,36 @@ export function trackEvent(eventName: string, properties?: Record<string, any>) 
     console.debug("[Google Analytics Track Error]", err);
   }
 }
+
+export const trackAgencyEvent = {
+  serviceIntent: (serviceSlug: string, sourceSection: string) =>
+    trackEvent("service_intent_clicked", {
+      service_slug: serviceSlug,
+      source_section: sourceSection,
+    }),
+
+  portfolioFilter: (category: string) =>
+    trackEvent("portfolio_filtered", { category }),
+
+  caseStudyEngaged: (projectSlug: string, scrollDepth: number, timeSec: number) =>
+    trackEvent("case_study_engaged", {
+      project_slug: projectSlug,
+      scroll_depth: scrollDepth,
+      time_sec: timeSec,
+    }),
+
+  formStarted: (preselectedService?: string) =>
+    trackEvent("lead_form_started", { service: preselectedService ?? "none" }),
+
+  budgetSelected: (budgetRange: string, service: string) =>
+    trackEvent("lead_budget_selected", {
+      budget_range: budgetRange,
+      service,
+    }),
+
+  leadSubmitted: (payload: { service: string; budget: string; hasCompany: boolean }) =>
+    trackEvent("lead_submitted", payload),
+
+  directContactClicked: (method: "whatsapp" | "email" | "google_maps") =>
+    trackEvent("direct_contact_clicked", { method }),
+};

@@ -899,6 +899,14 @@ export async function GET(request: Request) {
     let finalDesktopCount = desktopCount;
     let finalMobileCount = mobileCount;
     let finalTabletCount = tabletCount;
+    let finalDesktopPercent = desktopPercent;
+    let finalMobilePercent = mobilePercent;
+    let finalTabletPercent = tabletPercent;
+    let finalNewVisitors = newVisitors;
+    let finalNewPercent = newPercent;
+    let finalReturningVisitors = returningVisitors;
+    let finalReturningPercent = returningPercent;
+    let finalAvgSessionsByDay = avgSessionsByDay;
 
     if (ga4Data && ga4Data.connected) {
       if (ga4Data.activeUsers > 0) finalUniqueVisitors = ga4Data.activeUsers;
@@ -910,6 +918,23 @@ export async function GET(request: Request) {
 
       if (ga4Data.dailyTrend && ga4Data.dailyTrend.length > 0) {
         finalTrafficTrend = ga4Data.dailyTrend;
+
+        // Recompute true average sessions by day-of-week from GA4 dailyTrend
+        const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+        const daySums = [0, 0, 0, 0, 0, 0, 0];
+        const dayCounts = [0, 0, 0, 0, 0, 0, 0];
+        for (const t of ga4Data.dailyTrend) {
+          if (t.date && t.date.length === 8) {
+            const dt = new Date(`${t.date.slice(0, 4)}-${t.date.slice(4, 6)}-${t.date.slice(6, 8)}T00:00:00Z`);
+            const dow = dt.getUTCDay();
+            daySums[dow] += t.sessions || 0;
+            dayCounts[dow] += 1;
+          }
+        }
+        finalAvgSessionsByDay = dayNames.map((day, idx) => ({
+          day,
+          avg: dayCounts[idx] > 0 ? Math.round((daySums[idx] / dayCounts[idx]) * 10) / 10 : 0,
+        }));
       }
       if (ga4Data.pages && ga4Data.pages.length > 0) {
         finalBehaviorPages = ga4Data.pages.map((p) => ({
@@ -925,10 +950,10 @@ export async function GET(request: Request) {
       if (ga4Data.sources && ga4Data.sources.length > 0) {
         finalTrafficSources = ga4Data.sources.map((s) => ({
           source: s.name,
-          type: s.name.toLowerCase().includes("search") ? "organic" : s.name.toLowerCase().includes("social") ? "social" : "direct",
+          type: s.type || "direct",
           percentage: s.percentage,
           sessions: s.sessions,
-          change: "+12%",
+          change: s.change || "0%",
         }));
       }
       if (ga4Data.countries && ga4Data.countries.length > 0) {
@@ -944,6 +969,15 @@ export async function GET(request: Request) {
         finalDesktopCount = ga4Data.devices.desktop.count;
         finalMobileCount = ga4Data.devices.mobile.count;
         finalTabletCount = ga4Data.devices.tablet.count;
+        finalDesktopPercent = ga4Data.devices.desktop.percent;
+        finalMobilePercent = ga4Data.devices.mobile.percent;
+        finalTabletPercent = ga4Data.devices.tablet.percent;
+      }
+      if (ga4Data.newVsReturning) {
+        finalNewVisitors = ga4Data.newVsReturning.newVisitors;
+        finalNewPercent = ga4Data.newVsReturning.newPercent;
+        finalReturningVisitors = ga4Data.newVsReturning.returningVisitors;
+        finalReturningPercent = ga4Data.newVsReturning.returningPercent;
       }
     }
 
@@ -953,21 +987,21 @@ export async function GET(request: Request) {
       trafficTrend: finalTrafficTrend,
       newVsReturning: {
         totalUnique: finalUniqueVisitors,
-        newVisitors,
-        newPercent,
-        returningVisitors,
-        returningPercent,
+        newVisitors: finalNewVisitors,
+        newPercent: finalNewPercent,
+        returningVisitors: finalReturningVisitors,
+        returningPercent: finalReturningPercent,
       },
       sessionsByDevice: {
-        totalSessions: finalSessions,
+        totalSessions: finalDesktopCount + finalMobileCount + finalTabletCount || finalSessions,
         desktop: finalDesktopCount,
-        desktopPercent,
+        desktopPercent: finalDesktopPercent,
         mobile: finalMobileCount,
-        mobilePercent,
+        mobilePercent: finalMobilePercent,
         tablet: finalTabletCount,
-        tabletPercent,
+        tabletPercent: finalTabletPercent,
       },
-      avgSessionsByDay,
+      avgSessionsByDay: finalAvgSessionsByDay,
       trafficSources: finalTrafficSources,
       trafficInsights,
       sessionsByCountry: finalSessionsByCountry,

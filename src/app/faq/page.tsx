@@ -1,11 +1,11 @@
-﻿import React from "react";
+import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import FAQSection from "@/components/FAQSection";
 import ThreeHeroCanvas from "@/components/ThreeHeroCanvas";
 
 export const metadata = {
-  title: "Frequently Asked Questions | T & N Designs",
+  title: "Frequently Asked Questions",
   description: "Common questions and direct answers regarding Wix Studio development, Next.js engineering, WordPress migrations, timelines, and costs.",
 };
 

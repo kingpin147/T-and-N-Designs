@@ -1,11 +1,11 @@
-﻿import React from "react";
+import React from "react";
 import Link from "next/link";
 import { ArrowRight, Compass, Layout, Code2, Rocket } from "lucide-react";
 import ThreeHeroCanvas from "@/components/ThreeHeroCanvas";
 import Card3DTilt from "@/components/Card3DTilt";
 
 export const metadata = {
-  title: "Our Delivery Process | T & N Designs",
+  title: "Our Delivery Process",
   description: "Explore the 4-step agency delivery process at T & N Designs: Discovery, Prototype, Code, and Launch.",
 };
 

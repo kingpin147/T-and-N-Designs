@@ -19,6 +19,20 @@ function PageViewTracker() {
   const searchParams = useSearchParams();
 
   useEffect(() => {
+    // Allow team members to opt out of analytics via ?internal=true
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("internal") === "true") {
+        try {
+          localStorage.setItem("tnn_internal", "true");
+        } catch {}
+      } else if (params.get("internal") === "false") {
+        try {
+          localStorage.removeItem("tnn_internal");
+        } catch {}
+      }
+    }
+
     // Initialize PostHog
     if (POSTHOG_KEY && typeof window !== "undefined") {
       try {
@@ -29,6 +43,9 @@ function PageViewTracker() {
           capture_pageleave: true,
           autocapture: true,
         });
+        if (localStorage.getItem("tnn_internal") === "true") {
+          posthog.register({ is_internal: true });
+        }
       } catch (err) {
         console.debug("[PostHog Init Notice]", err);
       }
