@@ -116,26 +116,80 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </div>
         )}
 
-        {/* Bottom Conversion CTA */}
-        {/* Bottom Callout */}
+        {/* Commercial Conversion Banner — Monetizing Technical & Buyer Posts */}
         <div
           style={{
-            padding: "48px 36px",
+            padding: "40px 32px",
             textAlign: "center",
-            background: "#f8fafc",
-            border: "1px solid #e2e8f0",
+            background: "#0F2942",
+            color: "#FFFFFF",
             borderRadius: "16px",
           }}
         >
-          <h3 style={{ fontSize: "26px", fontWeight: 800, color: "#1b2933", marginBottom: "12px" }}>
-            Ready to upgrade your web architecture?
+          <div style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#94A3B8", marginBottom: "10px" }}>
+            Serving US, UK, EU, UAE &amp; Global Teams · 2–4 hr Response
+          </div>
+          <h3 style={{ fontSize: "26px", fontWeight: 800, color: "#FFFFFF", marginBottom: "12px" }}>
+            Need a Next.js MVP, Wix Studio Migration, or Architecture Audit?
           </h3>
-          <p style={{ color: "#465868", fontSize: "16px", maxWidth: "560px", margin: "0 auto 24px auto", lineHeight: 1.6 }}>
-            We design and build bespoke Wix Studio and Next.js platforms tailored to help ambitious brands attract customers and scale.
+          <p style={{ color: "#CBD5E1", fontSize: "15.5px", maxWidth: "580px", margin: "0 auto 24px auto", lineHeight: 1.6 }}>
+            Stop piecing together brittle stacks. Explore fixed USD pricing and engineering blueprints for your platform.
           </p>
-          <Link href="/contact" className="btn-primary" style={{ padding: "12px 28px", fontSize: "15px", background: "#123968", borderColor: "#0a223f" }}>
-            Start a Conversation <ArrowRight size={16} />
-          </Link>
+          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "12px" }}>
+            <Link
+              href="/services/nextjs-saas-development"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "12px 22px",
+                borderRadius: "10px",
+                background: "#FFFFFF",
+                color: "#0F2942",
+                fontWeight: 700,
+                fontSize: "14.5px",
+                textDecoration: "none",
+              }}
+            >
+              Next.js &amp; SaaS Builds <ArrowRight size={15} />
+            </Link>
+            <Link
+              href="/services/wordpress-to-wix-studio-migration"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "12px 22px",
+                borderRadius: "10px",
+                background: "rgba(255,255,255,0.12)",
+                color: "#FFFFFF",
+                border: "1px solid rgba(255,255,255,0.25)",
+                fontWeight: 600,
+                fontSize: "14.5px",
+                textDecoration: "none",
+              }}
+            >
+              Wix Studio Migrations
+            </Link>
+            <Link
+              href="/contact"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "12px 22px",
+                borderRadius: "10px",
+                background: "transparent",
+                color: "#E2E8F0",
+                border: "1px solid rgba(255,255,255,0.2)",
+                fontWeight: 600,
+                fontSize: "14.5px",
+                textDecoration: "none",
+              }}
+            >
+              Book Free Audit
+            </Link>
+          </div>
         </div>
       </div>
     </article>
