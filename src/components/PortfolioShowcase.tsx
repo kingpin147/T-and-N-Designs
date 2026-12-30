@@ -19,9 +19,81 @@ const categories = [
   { id: "custom", label: "Next.js & SaaS (4)" },
 ];
 
+const OVERRIDE_SUMMARIES: Record<string, { title?: string; summary: string; fallbackImg?: string }> = {
+  "energt gurus online": {
+    title: "Energy Gurus Online",
+    summary:
+      "Full-stack Next.js and PostgreSQL B2B/B2C clean energy marketplace connecting solar contractors, manufacturers, and homeowners.",
+    fallbackImg: "/portfolio/energy-gurus-online.png",
+  },
+  "energy gurus online": {
+    title: "Energy Gurus Online",
+    summary:
+      "Full-stack Next.js and PostgreSQL B2B/B2C clean energy marketplace connecting solar contractors, manufacturers, and homeowners.",
+    fallbackImg: "/portfolio/energy-gurus-online.png",
+  },
+  "the mothers": {
+    summary:
+      "Exclusive digital members club and community portal tailored for modern motherhood with custom member access and editorial workflows.",
+    fallbackImg: "/portfolio/the-mothers.png",
+  },
+  "yln team hub": {
+    summary:
+      "Enterprise-grade internal operations and leadership enablement portal built with Next.js, role-based access control, and PostgreSQL.",
+    fallbackImg: "/blog/the-2026-frontend-architecture-server-components-turbopack-and-zero-js-islands.jpg",
+  },
+  "energy gurus crm": {
+    title: "Energy Gurus CRM",
+    summary:
+      "Custom B2B Customer Relationship Management and operations hub for solar lead routing, pipeline tracking, and partner analytics.",
+    fallbackImg: "/blog/multi-tenant-database-isolation-designing-postgresql-schemas-for-scalable-b2b-saas.jpg",
+  },
+  "marcus reilly property listing": {
+    summary:
+      "Automated Apex27 real estate API integration for seamless property syncing, dynamic SEO pages, and viewing lead capture in Wix Studio.",
+    fallbackImg: "/portfolio/marcus-reilly-property-listing.jpg",
+  },
+};
+
+function stripEmojis(text: string): string {
+  return (text || "")
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+function getCleanProjectTitle(project: Project): string {
+  const key = (project.title || "").toLowerCase().trim();
+  if (OVERRIDE_SUMMARIES[key]?.title) return OVERRIDE_SUMMARIES[key].title!;
+  return stripEmojis(project.title);
+}
+
+function getCleanProjectSummary(project: Project): string {
+  const key = (project.title || "").toLowerCase().trim();
+  const rawShort = stripEmojis(project.shortDescription || "");
+  const isThin = !rawShort || rawShort.toLowerCase() === "overview:" || rawShort.length < 25;
+  if (isThin && OVERRIDE_SUMMARIES[key]?.summary) {
+    return OVERRIDE_SUMMARIES[key].summary;
+  }
+  const rawFull = stripEmojis(project.fullDescription || "").replace(/^overview:\s*/i, "");
+  if (isThin && rawFull.length > 25) {
+    return rawFull.slice(0, 150) + (rawFull.length > 150 ? "..." : "");
+  }
+  return rawShort.replace(/^overview:\s*/i, "") || "Custom web architecture and digital platform engineered by T & N Designs.";
+}
+
+function getFallbackImage(project: Project): string {
+  const key = (project.title || "").toLowerCase().trim();
+  if (OVERRIDE_SUMMARIES[key]?.fallbackImg) return OVERRIDE_SUMMARIES[key].fallbackImg!;
+  if (project.category === "custom") return "/portfolio/energy-gurus-online.png";
+  if (project.category === "web-design") return "/blog/evolution-modern-landing-pages-3d.jpg";
+  return "/blog/building-bespoke-velo-integrations-in-wix-studio-for-complex-enterprise-portals.jpg";
+}
+
 export default function PortfolioShowcase({ initialProjects }: PortfolioShowcaseProps) {
   const [activeCategory, setActiveCategory] = useState("all");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   // 2026 Modern Modal: Lock body scroll & listen for Escape key
   useEffect(() => {
@@ -138,11 +210,12 @@ export default function PortfolioShowcase({ initialProjects }: PortfolioShowcase
               {/* Image Preview Container */}
               <div style={{ position: "relative", width: "100%", height: "230px", background: "#f1f5f9", overflow: "hidden" }}>
                 <Image
-                  src={project.coverImageUrl}
-                  alt={project.altText || project.title}
+                  src={failedImages[project.id] || !project.coverImageUrl ? getFallbackImage(project) : project.coverImageUrl}
+                  alt={getCleanProjectTitle(project)}
                   fill
                   unoptimized
                   sizes="(max-width: 768px) 100vw, 400px"
+                  onError={() => setFailedImages((prev) => ({ ...prev, [project.id]: true }))}
                   style={{
                     objectFit: "cover",
                     transition: "transform 0.4s ease",
@@ -190,7 +263,7 @@ export default function PortfolioShowcase({ initialProjects }: PortfolioShowcase
               {/* Card Body */}
               <div style={{ padding: "24px", display: "flex", flexDirection: "column", flexGrow: 1 }}>
                 <h3 style={{ fontSize: "20px", marginBottom: "10px", color: "var(--text-primary)" }}>
-                  {project.title}
+                  {getCleanProjectTitle(project)}
                 </h3>
                 <p style={{
                   fontSize: "14px",
@@ -203,7 +276,7 @@ export default function PortfolioShowcase({ initialProjects }: PortfolioShowcase
                   WebkitBoxOrient: "vertical",
                   overflow: "hidden",
                 }}>
-                  {project.shortDescription || project.fullDescription.slice(0, 140) + "..."}
+                  {getCleanProjectSummary(project)}
                 </p>
 
                 {/* Tags */}
