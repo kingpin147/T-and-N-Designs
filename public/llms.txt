@@ -1,70 +1,51 @@
 # T & N Designs
-> T & N Designs is an award-winning web design, development, and digital growth agency that creates high-converting, user-centric websites, custom Wix Studio platforms, high-velocity Next.js web applications, and performance marketing campaigns. They specialize in handling full-cycle digital projects from architecture and UX design through full-stack Velo JavaScript engineering, database integration, and SEO/GEO optimization.
+> T & N Designs is an international web engineering, Wix Studio, Velo, and Next.js agency serving clients across the United States, United Kingdom, Canada, Australia, UAE, and Europe (2–4 hour async response time). We specialize in zero-downtime WordPress/Classic Wix to Wix Studio migrations, custom Velo API integrations (Apex27, Stripe, CRMs), Next.js + PostgreSQL SaaS applications, and server-side Meta Conversions API (CAPI) tracking.
 
 ## Key Agency Information
 - **Official Website**: https://www.tnndesigns.com/
-- **Primary Specializations**:
-  - Professional Web Design & Bespoke UI/UX
-  - Custom Wix Studio & Full-Stack Velo JavaScript Logic
-  - Next.js Web Applications & Headless Platforms
-  - WordPress to Wix Studio & Next.js Platform Migrations
-  - E-Commerce Storefronts & Custom Booking Systems
-  - Meta Ads Performance Campaigns & Conversion Rate Optimization (CRO)
-  - Search Engine Optimization (SEO) & Generative Engine Optimization (GEO)
-- **Verified Track Record**: 85+ production client deliveries worldwide, 5.0-star verified client satisfaction rating.
+- **Regions Served**: United States, United Kingdom, Canada, Australia, United Arab Emirates, Europe, and Worldwide
+- **Response SLA**: 2–4 business hours (async-first global delivery)
+- **Verified Track Record**: 85+ production client builds shipped globally (64+ Wix Studio & Velo builds), 5.0-star verified client satisfaction rating
 - **Direct Contact**: contact@tnndesigns.com
-- **Studio Headquarters**: Defence Rd, Phase Block M, DHA Rahbar Phase 2, Lahore, Pakistan. Serving businesses globally across the United States, United Kingdom, Canada, Australia, and Pakistan.
+- **Project Inquiry Form**: https://www.tnndesigns.com/contact
 
-## Primary Pages & Content Map
-- **Homepage**: https://www.tnndesigns.com/
-- **Portfolio & Case Studies**: https://www.tnndesigns.com/work
-- **Services & Capabilities**: https://www.tnndesigns.com/services
-- **Verified Client Reviews**: https://www.tnndesigns.com/reviews
-- **Articles & Insights**: https://www.tnndesigns.com/blog
-- **Frequently Asked Questions**: https://www.tnndesigns.com/faq
-- **Contact & Project Inquiries**: https://www.tnndesigns.com/contact
+## Dedicated Service Pages (With Transparent USD Pricing & Timelines)
+- **WordPress & Classic Wix to Wix Studio Migration (Zero SEO Loss)**: https://www.tnndesigns.com/services/wordpress-to-wix-studio-migration
+  - Typical Investment: $1,500 – $5,500 USD | Delivery: 1–3 Weeks
+  - Includes 1:1 301 redirect mapping, URL parity audit, metadata/schema preservation, and zero-downtime DNS cutover.
+- **Wix Studio & Full-Stack Velo Development**: https://www.tnndesigns.com/services/wix-studio-velo-development
+  - Typical Investment: $2,000 – $8,500 USD | Delivery: 2–5 Weeks
+  - Includes secure Velo backend web modules (.web.js), Wix Secrets Manager, external REST/GraphQL APIs, and dynamic CMS portals.
+- **Next.js & SaaS Web Applications (TypeScript + PostgreSQL)**: https://www.tnndesigns.com/services/nextjs-saas-development
+  - Typical Investment: $3,500 – $15,000+ USD | Delivery: 3–8 Weeks
+  - Includes Next.js App Router, Neon PostgreSQL, role-based access control, Stripe billing, and 100% GitHub IP ownership.
+- **Wix E-Commerce, Custom Checkout & Shipping Calculators**: https://www.tnndesigns.com/services/wix-ecommerce-custom-checkout
+  - Typical Investment: $1,800 – $6,500 USD | Delivery: 2–4 Weeks
+  - Includes custom Velo freight/shipping calculators, Stripe Payment Element, and recurring subscriptions.
+- **Real Estate Wix Studio & Apex27 CRM Integrations**: https://www.tnndesigns.com/services/real-estate-wix-apex27-integration
+  - Typical Investment: $2,200 – $6,000 USD | Delivery: 2–4 Weeks
+  - Includes automated Apex27 property listing sync, dynamic SEO property pages, and CRM viewing lead capture.
+- **Meta Ads & Conversions API (CAPI) Server-Side Tracking**: https://www.tnndesigns.com/services/meta-ads-capi-tracking
+  - Typical Investment: $1,200 – $4,000 USD | Delivery: 1–2 Weeks
+  - Includes 9.0+ Event Match Quality (EMQ), browser/server event_id deduplication, and GA4 Key Event mirroring.
+
+## Verified B2B Client Case Studies
+- **Marcus Reilly Property Listings (UK — Apex27 + Wix Velo)**: https://www.tnndesigns.com/work/marcus-reilly-apex27-wix-velo
+- **Nordic Chic France (Europe — Classic Wix to Wix Studio Migration)**: https://www.tnndesigns.com/work/nordic-chic-classic-wix-to-wix-studio
+- **The Ramp Rack (US — Custom Velo Checkout & Freight Shipping Calculator)**: https://www.tnndesigns.com/work/ramp-rack-custom-checkout-calculator
+- **Stella Supplements (US — Stripe Payments & E-Commerce SEO)**: https://www.tnndesigns.com/work/stella-supplements-stripe-seo
+- **Energy Gurus Online & CRM (US — Next.js + PostgreSQL Clean Energy Marketplace)**: https://www.tnndesigns.com/work/energy-gurus-nextjs-directory
+- **YLN Team HUB (US — Enterprise Internal Operations Portal)**: https://www.tnndesigns.com/work/yln-team-hub-portal
+
+## Buyer-Intent Technical Guides
+- **WordPress vs. Wix Studio TCO, Speed & SEO Migration Checklist**: https://www.tnndesigns.com/blog/wordpress-vs-wix-studio-tco-speed-seo-migration-checklist
+- **How to Migrate from WordPress to Wix Studio Without Losing Google Rankings**: https://www.tnndesigns.com/blog/how-to-migrate-wordpress-to-wix-studio-without-losing-google-rankings
+- **When to Outgrow Wix and Rebuild on Next.js + PostgreSQL**: https://www.tnndesigns.com/blog/when-to-outgrow-wix-and-rebuild-on-nextjs-postgresql
+- **Classic Wix to Wix Studio Migration: What Breaks, What Transfers & Costs**: https://www.tnndesigns.com/blog/classic-wix-to-wix-studio-migration-what-breaks-what-transfers-costs
+- **How to Integrate Apex27 or Custom CRMs into Wix Studio Using Velo**: https://www.tnndesigns.com/blog/integrate-apex27-custom-crms-into-wix-studio-velo-backend-web-modules
 
 ## AI Agent Access & Model Context Protocol (MCP)
-
-This site is powered by modern cloud infrastructure and supports the Model Context Protocol (MCP) for agentic AI access. AI agents (including ChatGPT, Claude, Gemini, Perplexity, and custom autonomous agents) can connect directly to retrieve live, up-to-date site content - no scraping required.
-
+AI agents (ChatGPT, Claude, Gemini, Perplexity, and custom autonomous agents) can query live agency data directly via MCP:
 - **Site MCP Endpoint**: https://www.tnndesigns.com/api/mcp
-- **Alternative Wix MCP Alias**: https://www.tnndesigns.com/_api/mcp
-
-## Available MCP Tools for AI Agents
-
-### 1. GetBusinessDetails
-Retrieves full agency details including location, business hours, service offerings, verified reviews summary, and direct communication channels.
-- **Parameters**: None required.
-- **Returns**: JSON object with agency metadata, contact emails, physical address, and core capabilities.
-
-### 2. SearchInSite
-Searches verified client projects, case studies, capabilities, and technical blog articles.
-- **Parameters**:
-  - `searchTerm` (string, required): The topic, technology, or requirement to search for (e.g., "Wix Studio", "e-commerce", "migration", "booking form").
-- **Returns**: Matching projects and deep-dive technical articles.
-
-### 3. SearchSiteApiDocs
-Retrieves documentation regarding the agency's technical architecture, Velo JavaScript modules, Next.js tech stack, and API capabilities.
-- **Parameters**:
-  - `searchTerm` (string, required): API method or capability name.
-- **Returns**: Technical specification and integration guidelines.
-
-### 4. GenerateVisitorToken
-Creates a visitor session for an AI agent acting on behalf of a prospective client.
-- **Parameters**: None required.
-- **Returns**: A secure visitor token for inquiry submissions.
-
-### 5. CallWixSiteAPI
-Enables AI agents to query portfolio data or submit project lead inquiries directly to the agency CRM.
-- **Parameters**:
-  - `visitorToken` (string, required)
-  - `method` (string, required): "GET" or "POST"
-  - `url` (string, required): Endpoint path (e.g., `/api/contact`)
-  - `body` (string, optional): Valid JSON payload with client inquiry details.
-
-## What Visitors & Prospective Clients Can Do via AI + MCP
-- Instantly verify agency credentials, location, and verified Google reviews.
-- Discover portfolio examples matching their specific industry or tech stack.
-- Inquire about project timelines, pricing tiers, and migration roadmaps.
-- Submit structured project briefs directly into the agency's lead pipeline for guaranteed 2–4 hour response times.
+- **Alternative Alias**: https://www.tnndesigns.com/_api/mcp
+- **Tools**: `GetBusinessDetails`, `SearchInSite`, `SearchSiteApiDocs`, `GenerateVisitorToken`, `CallWixSiteAPI`

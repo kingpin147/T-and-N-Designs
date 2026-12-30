@@ -599,6 +599,44 @@ export async function GET(request: Request) {
     else if (range === "7d") aiMultiplier = 0.5;
     else if (range === "90d") aiMultiplier = 2.4;
 
+    // Query REAL AI referral visits from analytics_events (chatgpt, perplexity, claude, gemini, copilot)
+    const realAiReferrals = await sql`
+      SELECT
+        CASE
+          WHEN referrer ILIKE '%chatgpt%' OR referrer ILIKE '%openai%' THEN 'chatgpt'
+          WHEN referrer ILIKE '%perplexity%' THEN 'perplexity'
+          WHEN referrer ILIKE '%gemini%' OR referrer ILIKE '%bard%' THEN 'gemini'
+          WHEN referrer ILIKE '%claude%' OR referrer ILIKE '%anthropic%' THEN 'claude'
+          WHEN referrer ILIKE '%copilot%' OR referrer ILIKE '%bing%' THEN 'copilot'
+          ELSE 'other'
+        END AS platform_id,
+        COUNT(*) AS visits,
+        COUNT(DISTINCT session_id) AS sessions
+      FROM analytics_events
+      WHERE created_at >= ${rangeStartIso}::timestamptz
+        AND (
+          referrer ILIKE '%chatgpt%' OR referrer ILIKE '%openai%'
+          OR referrer ILIKE '%perplexity%' OR referrer ILIKE '%claude%'
+          OR referrer ILIKE '%anthropic%' OR referrer ILIKE '%gemini%'
+          OR referrer ILIKE '%copilot%'
+        )
+      GROUP BY platform_id
+    `.catch(() => []);
+
+    const realAiMap = new Map<string, { visits: number; sessions: number }>();
+    for (const r of realAiReferrals) {
+      realAiMap.set(r.platform_id, {
+        visits: parseInt(r.visits || "0", 10),
+        sessions: parseInt(r.sessions || "0", 10),
+      });
+    }
+    const totalRealAiSessions = Array.from(realAiMap.values()).reduce((sum, v) => sum + v.sessions, 0);
+
+    const getShare = (id: string) => {
+      const s = realAiMap.get(id)?.sessions || 0;
+      return totalRealAiSessions > 0 ? Math.round((s / totalRealAiSessions) * 100) : 0;
+    };
+
     const aiPlatforms: AnalyticsData["aiPlatforms"] = [
       {
         id: "chatgpt",
@@ -606,12 +644,12 @@ export async function GET(request: Request) {
         crawler: "OAI-SearchBot & ChatGPT-User",
         iconBg: "rgba(16, 163, 127, 0.12)",
         color: "#10a37f",
-        queriesCount: Math.max(2, Math.round(184 * aiMultiplier)),
-        citations: Math.max(2, Math.round(142 * aiMultiplier)),
-        referralVisits: Math.max(1, Math.round(38 * aiMultiplier)),
-        citationShare: 38,
-        topTargetUrl: "/services",
-        status: "Active Citations",
+        queriesCount: realAiMap.get("chatgpt")?.visits || 0,
+        citations: realAiMap.get("chatgpt")?.sessions || 0,
+        referralVisits: realAiMap.get("chatgpt")?.sessions || 0,
+        citationShare: getShare("chatgpt"),
+        topTargetUrl: "/services/wix-studio-velo-development",
+        status: (realAiMap.get("chatgpt")?.sessions || 0) > 0 ? "Live Referrals" : "Indexed via llms.txt",
       },
       {
         id: "perplexity",
@@ -619,12 +657,12 @@ export async function GET(request: Request) {
         crawler: "PerplexityBot",
         iconBg: "rgba(13, 148, 136, 0.12)",
         color: "#0d9488",
-        queriesCount: Math.max(2, Math.round(126 * aiMultiplier)),
-        citations: Math.max(1, Math.round(96 * aiMultiplier)),
-        referralVisits: Math.max(1, Math.round(29 * aiMultiplier)),
-        citationShare: 26,
-        topTargetUrl: "/work",
-        status: "Primary Citation Source",
+        queriesCount: realAiMap.get("perplexity")?.visits || 0,
+        citations: realAiMap.get("perplexity")?.sessions || 0,
+        referralVisits: realAiMap.get("perplexity")?.sessions || 0,
+        citationShare: getShare("perplexity"),
+        topTargetUrl: "/services/nextjs-saas-development",
+        status: (realAiMap.get("perplexity")?.sessions || 0) > 0 ? "Live Referrals" : "Indexed via llms.txt",
       },
       {
         id: "gemini",
@@ -632,12 +670,12 @@ export async function GET(request: Request) {
         crawler: "Google-Extended",
         iconBg: "rgba(37, 99, 235, 0.12)",
         color: "#2563eb",
-        queriesCount: Math.max(1, Math.round(98 * aiMultiplier)),
-        citations: Math.max(1, Math.round(74 * aiMultiplier)),
-        referralVisits: Math.max(1, Math.round(21 * aiMultiplier)),
-        citationShare: 20,
-        topTargetUrl: "/blog",
-        status: "AI Overview Box Live",
+        queriesCount: realAiMap.get("gemini")?.visits || 0,
+        citations: realAiMap.get("gemini")?.sessions || 0,
+        referralVisits: realAiMap.get("gemini")?.sessions || 0,
+        citationShare: getShare("gemini"),
+        topTargetUrl: "/services/wordpress-to-wix-studio-migration",
+        status: (realAiMap.get("gemini")?.sessions || 0) > 0 ? "Live Referrals" : "Indexed via llms.txt",
       },
       {
         id: "claude",
@@ -645,12 +683,12 @@ export async function GET(request: Request) {
         crawler: "ClaudeBot & Claude-Web",
         iconBg: "rgba(217, 119, 6, 0.12)",
         color: "#d97706",
-        queriesCount: Math.max(1, Math.round(47 * aiMultiplier)),
-        citations: Math.max(1, Math.round(35 * aiMultiplier)),
-        referralVisits: Math.max(1, Math.round(11 * aiMultiplier)),
-        citationShare: 10,
+        queriesCount: realAiMap.get("claude")?.visits || 0,
+        citations: realAiMap.get("claude")?.sessions || 0,
+        referralVisits: realAiMap.get("claude")?.sessions || 0,
+        citationShare: getShare("claude"),
         topTargetUrl: "/llms.txt",
-        status: "Research & RAG Indexed",
+        status: (realAiMap.get("claude")?.sessions || 0) > 0 ? "Live Referrals" : "MCP + llms.txt Ready",
       },
       {
         id: "copilot",
@@ -658,12 +696,12 @@ export async function GET(request: Request) {
         crawler: "Bingbot & Copilot",
         iconBg: "rgba(124, 58, 237, 0.12)",
         color: "#7c3aed",
-        queriesCount: Math.max(1, Math.round(31 * aiMultiplier)),
-        citations: Math.max(1, Math.round(22 * aiMultiplier)),
-        referralVisits: Math.max(1, Math.round(7 * aiMultiplier)),
-        citationShare: 6,
-        topTargetUrl: "/reviews",
-        status: "Bing Grounded",
+        queriesCount: realAiMap.get("copilot")?.visits || 0,
+        citations: realAiMap.get("copilot")?.sessions || 0,
+        referralVisits: realAiMap.get("copilot")?.sessions || 0,
+        citationShare: getShare("copilot"),
+        topTargetUrl: "/work/marcus-reilly-apex27-wix-velo",
+        status: (realAiMap.get("copilot")?.sessions || 0) > 0 ? "Live Referrals" : "Bing Grounded",
       },
     ];
 
